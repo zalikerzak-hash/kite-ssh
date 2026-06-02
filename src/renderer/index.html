@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kite</title>
+    <link rel="stylesheet" href="../../node_modules/@xterm/xterm/css/xterm.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="../../assets/icon.png" alt="Kite">
+                    <span>Kite</span>
+                </div>
+                <button class="btn-new" id="btnNewConnection">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    New
+                </button>
+            </div>
+            <div class="connections-list" id="connectionsList"></div>
+            <div class="sidebar-footer">
+                <button class="btn-icon" id="btnImport" title="Import">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M8 12V4M4 8l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <button class="btn-icon" id="btnExport" title="Export">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M8 4v8M4 8l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main">
+            <div class="tabs" id="tabs"></div>
+            <div class="content" id="content">
+                <div class="welcome">
+                    <img src="../../assets/icon.png" alt="Kite" class="welcome-logo">
+                    <h1>Welcome to Kite</h1>
+                    <p>Beautiful SSH & SFTP client for macOS</p>
+                    <p class="subtitle">Select a connection or create a new one</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Connection Modal -->
+    <div class="modal" id="connectionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">New Connection</h2>
+                <button class="btn-close" id="btnCloseModal">&times;</button>
+            </div>
+            <form id="connectionForm">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="connName" placeholder="My Server" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Host</label>
+                        <input type="text" id="connHost" placeholder="192.168.1.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Port</label>
+                        <input type="number" id="connPort" value="22" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="connUsername" placeholder="root" required>
+                </div>
+                <div class="form-group">
+                    <label>Authentication</label>
+                    <select id="connAuthType">
+                        <option value="password">Password</option>
+                        <option value="key">SSH Key</option>
+                    </select>
+                </div>
+                <div class="form-group" id="passwordGroup">
+                    <label>Password</label>
+                    <input type="password" id="connPassword" placeholder="••••••••">
+                </div>
+                <div class="form-group hidden" id="keyGroup">
+                    <label>Private Key Path</label>
+                    <div class="input-with-button">
+                        <input type="text" id="connKeyPath" placeholder="~/.ssh/id_rsa" readonly>
+                        <button type="button" class="btn-secondary" id="btnBrowseKey">Browse</button>
+                    </div>
+                    <label class="mt-2">Passphrase (optional)</label>
+                    <input type="password" id="connPassphrase" placeholder="••••••••">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="btnTestConnection">Test</button>
+                    <button type="submit" class="btn-primary">Save & Connect</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../../node_modules/@xterm/xterm/lib/xterm.js"></script>
+
+    <script src="app.js"></script>
+    <!-- Editor Modal -->
+    <div class="modal" id="editorModalContainer"></div>
+
+</body>
+</html>

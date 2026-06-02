@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0A84FF"/>
+      <stop offset="100%" style="stop-color:#0066CC"/>
+    </linearGradient>
+    <linearGradient id="kite1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#5AC8FA"/>
+      <stop offset="100%" style="stop-color:#0A84FF"/>
+    </linearGradient>
+    <linearGradient id="kite2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0A84FF"/>
+      <stop offset="100%" style="stop-color:#0066CC"/>
+    </linearGradient>
+    <linearGradient id="kite3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0077E6"/>
+      <stop offset="100%" style="stop-color:#0055AA"/>
+    </linearGradient>
+    <linearGradient id="tail" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0A84FF"/>
+      <stop offset="100%" style="stop-color:#5AC8FA"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Фон квадратный с закруглениями macOS (22% радиус) -->
+  <rect x="32" y="32" width="960" height="960" rx="224" ry="224" fill="url(#bg)"/>
+
+  <!-- Кайт (воздушный змей) -->
+  <g transform="translate(512, 420) scale(0.9)" filter="url(#shadow)">
+    <!-- Верхняя грань -->
+    <polygon points="0,-180 140,-60 0,20" fill="url(#kite1)"/>
+    <!-- Правая грань -->
+    <polygon points="140,-60 0,20 80,140" fill="url(#kite2)"/>
+    <!-- Левая грань -->
+    <polygon points="0,-180 0,20 -80,140" fill="url(#kite3)"/>
+
+    <!-- Хвост -->
+    <path d="M 0,20 Q -20,80 -40,120 T -80,200 Q -100,240 -60,280 T 20,340" 
+          fill="none" stroke="url(#tail)" stroke-width="18" stroke-linecap="round"/>
+
+    <!-- Банты на хвосте -->
+    <polygon points="-40,120 -60,100 -60,140" fill="#5AC8FA"/>
+    <polygon points="-40,120 -20,100 -20,140" fill="#5AC8FA"/>
+
+    <polygon points="-80,200 -100,180 -100,220" fill="#5AC8FA"/>
+    <polygon points="-80,200 -60,180 -60,220" fill="#5AC8FA"/>
+
+    <polygon points="20,340 0,320 0,360" fill="#5AC8FA"/>
+    <polygon points="20,340 40,320 40,360" fill="#5AC8FA"/>
+  </g>
+</svg>

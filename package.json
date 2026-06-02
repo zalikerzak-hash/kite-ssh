@@ -1,0 +1,25 @@
+{
+  "name": "kite-ssh",
+  "productName": "Kite",
+  "version": "1.0.0",
+  "description": "Beautiful SSH & SFTP client for macOS",
+  "main": "src/main.js",
+  "author": "Markov Zhelyazko",
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/start.js",
+    "build": "electron-builder --mac --arm64",
+    "dist": "electron-builder --mac --arm64 --publish=never",
+    "postinstall": "node scripts/fix-electron.js && electron-builder install-app-deps"
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.0"
+  },
+  "dependencies": {
+    "node-pty": "^1.1.0",
+    "ssh2": "^1.15.0",
+    "ws": "^8.16.0",
+    "@xterm/xterm": "^5.5.0"
+  }
+}
